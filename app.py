@@ -1,9 +1,11 @@
 
 import streamlit as st
 
+# Page configuration
 st.set_page_config(
     page_title="Codomax AI Chat",
-    page_icon="🤖"
+    page_icon="🤖",
+    layout="centered"
 )
 
 st.title("🤖 AI Chat Application")
@@ -13,45 +15,76 @@ st.caption("Codomax Generative AI Internship - Module 03")
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-# Custom instructions
-st.sidebar.title("Settings")
+# Sidebar settings
+st.sidebar.title("⚙️ Settings")
+
 instructions = st.sidebar.text_area(
     "Custom Instructions",
     placeholder="Example: Answer in simple English."
 )
 
-# Clear chat
+# Prepare messages for future LLM API connection
+def build_messages(history, custom_instructions):
+    messages = []
+
+    if custom_instructions.strip():
+        messages.append({
+            "role": "system",
+            "content": custom_instructions.strip()
+        })
+
+    messages.extend(history)
+
+    return messages
+
+
+# Clear chat history
 if st.sidebar.button("Clear Chat"):
     st.session_state.messages = []
     st.rerun()
 
-# Display chat history
+
+# Display previous conversation
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.write(message["content"])
+
 
 # User input
 user_input = st.chat_input("Type your message here...")
 
 if user_input:
+
+    # Save user message
     st.session_state.messages.append({
         "role": "user",
         "content": user_input
     })
 
-    with st.chat_message("user"):
-        st.write(user_input)
+    # Prepare messages for an AI API
+    api_messages = build_messages(
+        st.session_state.messages,
+        instructions
+    )
 
     # Temporary demo response
-    with st.chat_message("assistant"):
-        st.info(
-            "AI connection is not configured yet. "
-            "This is a demo interface."
-        )
+    assistant_response = (
+        "This is a demo response. "
+        "The actual AI model connection is still pending."
+    )
 
+    # Display assistant response
+    with st.chat_message("assistant"):
+        st.info(assistant_response)
+
+    # Save assistant response
     st.session_state.messages.append({
         "role": "assistant",
-        "content": "AI connection is not configured yet. This is a demo interface."
+        "content": assistant_response
     })
 
-st.sidebar.caption("AI connection: Pending")
+
+# Sidebar status
+st.sidebar.divider()
+st.sidebar.caption("AI Connection: Pending")
+st.sidebar.caption("Mode: Demo")
