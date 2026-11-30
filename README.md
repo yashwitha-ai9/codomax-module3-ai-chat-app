@@ -1,83 +1,38 @@
-# 🤖 AI Chat Application – Module 03
+# 🤖 Codomax AI Chat Application
 
-A beginner-friendly AI Chat Application developed as part of the **Codomax Digital Solutions Generative AI Internship**.
+An AI-powered chat application developed as part of the Codomax Generative AI Internship – Module 03.
 
-The application uses a locally running Large Language Model (LLM) through Ollama and provides an interactive chat interface built with Streamlit.
+## Features
+- Interactive AI chat interface
+- Conversation history
+- Custom system instructions
+- Adjustable response length
+- Clear chat functionality
+- Token usage tracking
+- Error handling
 
-## ✨ Features
-
-- AI-powered conversations using Qwen 2.5 (1.5B)
-- Conversation history during the session
-- Custom instructions for AI responses
-- Short, Medium, and Detailed response modes
-- Clear Chat option
-- Input and output token usage display
-- Error handling for connection failures and invalid responses
-- Local model execution without per-token API charges
-
-## 🛠️ Technologies Used
-
+## Technologies Used
 - Python
 - Streamlit
 - Ollama
 - Qwen 2.5 (1.5B)
 - Requests
 
-## ⚙️ Requirements
+## Run Locally
 
-- Python installed
-- Ollama installed and running
-- Qwen 2.5 (1.5B) model downloaded
+1. Clone this repository.
+2. Install dependencies:
 
-## 🚀 Setup and Run
+   `python -m pip install -r requirements.txt`
 
-**1. Clone the repository**
+3. Install Ollama and download the Qwen model.
+4. Start Ollama.
+5. Run the application:
 
-```bash
-git clone https://github.com/yashwitha-ai9/codomax-module3-ai-chat-app.git
-cd codomax-module3-ai-chat-app
-```
+   `python -m streamlit run app.py`
 
-**2. Create and activate a virtual environment**
+## AI Configuration
+The application uses a locally running Ollama server. The local AI connection is not automatically available on cloud hosting.
 
-```bash
-python -m venv .venv
-```
-
-Windows PowerShell:
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-**3. Install dependencies**
-
-```bash
-pip install -r requirements.txt
-```
-
-**4. Download the Ollama model**
-
-```bash
-ollama pull qwen2.5:1.5b
-```
-
-**5. Run the application**
-
-```bash
-streamlit run app.py
-```
-
-The application will open in your browser at `http://localhost:8501`.
-
-## 🔌 Model Connection
-
-The application connects to Ollama's local chat API:
-
-`http://localhost:11434/api/chat`
-
-Ollama must be running on the same computer as the application.
-
-## 📌 Note
-
-This is a locally running application. Model responses are generated on the user's computer, and there are no per-token API charges. Performance depends on the available system resources.
+## Internship
+Codomax Generative AI Internship – Module 03: LLM APIs & Application Development.
